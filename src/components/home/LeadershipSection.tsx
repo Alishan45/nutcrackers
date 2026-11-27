@@ -118,14 +118,14 @@ const LEADERS: LeaderProfile[] = [
     ],
     links: [
       {
-        label: 'WhatsApp (+92 312 5355078)',
-        href: 'https://wa.me/923125355078?text=Hello%20Nutcrackers%2C%20I%20would%20like%20to%20connect%20with%20Ahsan%20Chaudhary%20(CBDO).',
+        label: 'WhatsApp (+92 315 0166702)',
+        href: 'https://wa.me/923150166702',
         icon: MessageSquare,
         isExternal: true,
       },
       {
-        label: 'Direct Email via Agency',
-        href: 'mailto:alishan.cs01@gmail.com?subject=Inquiry%20for%20Ahsan%20Chaudhary%20(CBDO)%20-%20Nutcrackers',
+        label: 'Direct Email',
+        href: 'mailto:ahsanch54@gmail.com',
         icon: Mail,
       },
     ],
