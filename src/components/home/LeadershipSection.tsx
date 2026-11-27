@@ -16,7 +16,7 @@ interface LeaderProfile {
   name: string;
   designation: string;
   roleBadge: string;
-  badgeColor: 'amber' | 'teal';
+  badgeColor: 'amber' | 'teal' | 'purple';
   image: string;
   imageWebp: string;
   imageAlt: string;
@@ -101,6 +101,35 @@ const LEADERS: LeaderProfile[] = [
       },
     ],
   },
+  {
+    name: 'Ahsan Chaudhary',
+    designation: 'CBDO',
+    roleBadge: 'Chief Business Development Officer',
+    badgeColor: 'purple',
+    imageWebp: '/assets/ahsan-chaudhary-cbdo.webp',
+    image: '/assets/ahsan-chaudhary-cbdo.jpeg',
+    imageAlt: 'Ahsan Chaudhary — Chief Business Development Officer (CBDO) of Nutcrackers',
+    bio: 'Spearheads global business development, strategic client acquisition, and enterprise growth partnerships. Ahsan connects high-growth organizations with Nutcrackers’ full-stack engineering, AI automation, and digital media capabilities.',
+    responsibilities: [
+      'Global Business Development',
+      'Strategic Client Partnerships',
+      'Enterprise Growth & Expansion',
+      'Commercial Deal Architecture',
+    ],
+    links: [
+      {
+        label: 'WhatsApp (+92 312 5355078)',
+        href: 'https://wa.me/923125355078?text=Hello%20Nutcrackers%2C%20I%20would%20like%20to%20connect%20with%20Ahsan%20Chaudhary%20(CBDO).',
+        icon: MessageSquare,
+        isExternal: true,
+      },
+      {
+        label: 'Direct Email via Agency',
+        href: 'mailto:alishan.cs01@gmail.com?subject=Inquiry%20for%20Ahsan%20Chaudhary%20(CBDO)%20-%20Nutcrackers',
+        icon: Mail,
+      },
+    ],
+  },
 ];
 
 export const LeadershipSection: React.FC = () => {
@@ -158,7 +187,7 @@ export const LeadershipSection: React.FC = () => {
         </div>
 
         {/* Leadership Profile Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10 max-w-5xl mx-auto items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 max-w-7xl mx-auto items-stretch">
           {LEADERS.map((leader, idx) => (
             <motion.div
               key={leader.name}
@@ -192,7 +221,9 @@ export const LeadershipSection: React.FC = () => {
                     <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-semibold backdrop-blur-md ${
                       leader.badgeColor === 'amber'
                         ? 'bg-amber-950/80 border border-amber-500/40 text-amber-300'
-                        : 'bg-teal-950/80 border border-teal-500/40 text-teal-300'
+                        : leader.badgeColor === 'teal'
+                          ? 'bg-teal-950/80 border border-teal-500/40 text-teal-300'
+                          : 'bg-purple-950/80 border border-purple-500/40 text-purple-300'
                     }`}>
                       <ShieldCheck className="w-3.5 h-3.5" />
                       <span>{leader.designation}</span>

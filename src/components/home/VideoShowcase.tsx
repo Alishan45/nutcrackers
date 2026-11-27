@@ -192,7 +192,7 @@ export const VideoShowcase: React.FC = () => {
           onMouseLeave={() => isPlaying && setShowControls(false)}
           className="relative rounded-2xl sm:rounded-3xl p-[1px] bg-gradient-to-b from-purple-500/30 via-white/10 to-transparent shadow-[0_25px_80px_-20px_rgba(0,0,0,0.9)] overflow-hidden group"
         >
-          <div className="relative rounded-2xl sm:rounded-3xl bg-[#090A0F] overflow-hidden min-h-[310px] xs:min-h-[360px] sm:min-h-[420px] md:min-h-[480px] lg:min-h-[540px] aspect-[4/3.2] xs:aspect-[14/10] sm:aspect-video flex items-center justify-center">
+          <div className="relative rounded-2xl sm:rounded-3xl bg-[#090A0F] overflow-hidden aspect-video w-full sm:min-h-[420px] md:min-h-[480px] lg:min-h-[540px] flex items-center justify-center">
             {/* HTML5 Native Video Tag with FastStart WebP Poster & Adaptive Pre-Buffering */}
             <video
               ref={videoRef}
@@ -207,7 +207,7 @@ export const VideoShowcase: React.FC = () => {
               onPlaying={() => setIsBuffering(false)}
               onEnded={() => setIsPlaying(false)}
               onClick={togglePlay}
-              className="w-full h-full object-cover sm:object-contain cursor-pointer bg-black"
+              className="w-full h-full object-contain cursor-pointer bg-black"
             />
 
             {/* Subtle Buffering Indicator if playing before buffer completes */}
@@ -225,19 +225,19 @@ export const VideoShowcase: React.FC = () => {
               >
                 <div className="relative">
                   <div className="absolute -inset-4 bg-gradient-to-r from-purple-600 to-brand-teal rounded-full blur-xl opacity-50 group-hover/poster:opacity-80 transition-opacity" />
-                  <div className="relative w-16 h-16 xs:w-20 xs:h-20 sm:w-24 sm:h-24 rounded-full bg-white/[0.08] backdrop-blur-xl border border-white/20 flex items-center justify-center text-white shadow-2xl transition-transform duration-300 group-hover/poster:scale-110">
-                    <Play className="w-6 h-6 xs:w-8 xs:h-8 sm:w-10 sm:h-10 fill-white translate-x-0.5 text-white" />
+                  <div className="relative w-14 h-14 sm:w-24 sm:h-24 rounded-full bg-white/[0.08] backdrop-blur-xl border border-white/20 flex items-center justify-center text-white shadow-2xl transition-transform duration-300 group-hover/poster:scale-110">
+                    <Play className="w-5 h-5 sm:w-10 sm:h-10 fill-white translate-x-0.5 text-white" />
                   </div>
                 </div>
 
-                <div className="mt-4 sm:mt-6 text-center max-w-md">
-                  <span className="inline-block text-[10px] sm:text-xs font-mono uppercase tracking-widest text-brand-teal px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-brand-teal/10 border border-brand-teal/30 mb-2">
+                <div className="mt-3 sm:mt-6 text-center max-w-md">
+                  <span className="inline-block text-[9px] sm:text-xs font-mono uppercase tracking-widest text-brand-teal px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-brand-teal/10 border border-brand-teal/30 mb-1.5 sm:mb-2">
                     Official Nutcrackers Showreel
                   </span>
-                  <h3 className="text-base sm:text-xl font-bold text-white leading-snug">
+                  <h3 className="text-sm sm:text-xl font-bold text-white leading-snug">
                     Click to Play High-Definition Introduction
                   </h3>
-                  <p className="text-[11px] sm:text-xs text-gray-400 mt-1">
+                  <p className="text-[10px] sm:text-xs text-gray-400 mt-1 hidden xs:block">
                     Visual Storytelling · Motion Graphics · Sound Design
                   </p>
                 </div>
@@ -246,8 +246,8 @@ export const VideoShowcase: React.FC = () => {
 
             {/* Custom Video Controls Bar */}
             <div 
-              className={`absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/95 via-black/70 to-transparent p-4 sm:p-6 transition-opacity duration-300 z-30 ${
-                showControls || !isPlaying ? 'opacity-100' : 'opacity-0 pointer-events-none'
+              className={`absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/95 via-black/70 to-transparent p-3 sm:p-6 transition-opacity duration-300 z-30 ${
+                hasStarted && (showControls || !isPlaying) ? 'opacity-100' : 'opacity-0 pointer-events-none'
               }`}
             >
               {/* Timeline Progress Bar */}
