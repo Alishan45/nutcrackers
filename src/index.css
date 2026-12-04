@@ -32,6 +32,14 @@
     touch-action: manipulation;
   }
 
+  /* Lock images against dragging, selection, and mobile long-press save */
+  img, picture {
+    -webkit-user-drag: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
   /* Custom scrollbar */
   ::-webkit-scrollbar {
     width: 8px;
