@@ -459,6 +459,8 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
                         muted
                         loop
                         playsInline
+                        controlsList="nodownload"
+                        disablePictureInPicture
                         preload="none"
                         onMouseEnter={(e) => (e.target as HTMLVideoElement).play().catch(() => {})}
                         onMouseLeave={(e) => {

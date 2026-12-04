@@ -199,6 +199,8 @@ export const VideoShowcase: React.FC = () => {
               src={videoSrc}
               poster="/assets/intro-video-poster.webp"
               playsInline
+              controlsList="nodownload"
+              disablePictureInPicture
               preload={shouldPreload ? 'auto' : 'metadata'}
               onTimeUpdate={handleTimeUpdate}
               onLoadedMetadata={handleLoadedMetadata}

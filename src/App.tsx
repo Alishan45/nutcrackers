@@ -42,26 +42,37 @@ export function App() {
     initGA();
   }, []);
 
-  // Lock website images against right-click save & drag-and-drop
+  // Lock website images & videos against right-click save & drag-and-drop
   useEffect(() => {
+    const isMediaElement = (target: HTMLElement | null) => {
+      if (!target) return false;
+      if (target.tagName === 'IMG' || target.tagName === 'VIDEO' || target.closest('img, picture, video')) {
+        return true;
+      }
+      // Also block right-click on gradient/overlay divs sitting directly over an img or video
+      const parent = target.parentElement;
+      if (parent && (parent.querySelector(':scope > img, :scope > picture, :scope > video') !== null)) {
+        return true;
+      }
+      return false;
+    };
+
     const handleContextMenu = (e: MouseEvent) => {
-      const target = e.target as HTMLElement | null;
-      if (target && (target.tagName === 'IMG' || target.tagName === 'VIDEO' || target.closest('picture'))) {
+      if (isMediaElement(e.target as HTMLElement | null)) {
         e.preventDefault();
       }
     };
     const handleDragStart = (e: DragEvent) => {
-      const target = e.target as HTMLElement | null;
-      if (target && (target.tagName === 'IMG' || target.tagName === 'VIDEO' || target.closest('picture'))) {
+      if (isMediaElement(e.target as HTMLElement | null)) {
         e.preventDefault();
       }
     };
 
-    document.addEventListener('contextmenu', handleContextMenu);
-    document.addEventListener('dragstart', handleDragStart);
+    document.addEventListener('contextmenu', handleContextMenu, true);
+    document.addEventListener('dragstart', handleDragStart, true);
     return () => {
-      document.removeEventListener('contextmenu', handleContextMenu);
-      document.removeEventListener('dragstart', handleDragStart);
+      document.removeEventListener('contextmenu', handleContextMenu, true);
+      document.removeEventListener('dragstart', handleDragStart, true);
     };
   }, []);
 

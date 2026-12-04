@@ -214,6 +214,8 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
                 src={project.videoUrl}
                 poster={project.imageDesktop}
                 controls
+                controlsList="nodownload"
+                disablePictureInPicture
                 autoPlay
                 playsInline
                 preload="auto"
